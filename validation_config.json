@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:8805/mock_registration_form.html",
+  "submit_selector": "#submit-btn",
+  "success_selector": "#form-result.success",
+  "error_container_selector": ".error-msg, #form-result.fail",
+  "fields": {
+    "full_name": "#full_name",
+    "email": "#email",
+    "phone": "#phone",
+    "password": "#password",
+    "confirm_password": "#confirm_password"
+  }
+}

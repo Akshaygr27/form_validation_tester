@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Account Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 28px; max-width: 600px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    .error-msg { color: #b00020; font-size: 13px; margin-top: 4px; min-height: 18px; }
+    .banner { padding: 12px; border-radius: 6px; margin-top: 16px; font-weight: bold; }
+    .success { background: #e6f4ea; color: #137333; border: 1px solid #137333; }
+    .fail { background: #fce8e6; color: #c5221f; border: 1px solid #c5221f; }
+  </style>
+</head>
+<body>
+  <h1>Create Developer Account</h1>
+  <form id="reg-form" novalidate>
+    <div class="field">
+      <label for="full_name">Full Name *</label>
+      <input id="full_name" name="full_name" type="text" />
+      <div id="err-full_name" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address *</label>
+      <input id="email" name="email" type="text" />
+      <div id="err-email" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number *</label>
+      <input id="phone" name="phone" type="text" />
+      <div id="err-phone" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="password">Password *</label>
+      <input id="password" name="password" type="password" />
+      <div id="err-password" class="error-msg"></div>
+    </div>
+
+    <div class="field">
+      <label for="confirm_password">Confirm Password *</label>
+      <input id="confirm_password" name="confirm_password" type="password" />
+      <div id="err-confirm_password" class="error-msg"></div>
+    </div>
+
+    <button id="submit-btn" type="submit">Register</button>
+  </form>
+
+  <div id="form-result" class="banner" style="display:none;"></div>
+
+  <script>
+    const form = document.getElementById("reg-form");
+    const resultBox = document.getElementById("form-result");
+
+    function clearErrors() {
+      ["full_name", "email", "phone", "password", "confirm_password"].forEach(id => {
+        document.getElementById("err-" + id).textContent = "";
+      });
+      resultBox.style.display = "none";
+      resultBox.className = "banner";
+      resultBox.textContent = "";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const fullName = document.getElementById("full_name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm_password").value;
+
+      let hasError = false;
+
+      if (!fullName || !email || !phone || !password || !confirmPassword) {
+        if (!fullName) document.getElementById("err-full_name").textContent = "Full name is required.";
+        if (!email) document.getElementById("err-email").textContent = "Email is required.";
+        if (!phone) document.getElementById("err-phone").textContent = "Phone number is required.";
+        if (!password) document.getElementById("err-password").textContent = "Password is required.";
+        if (!confirmPassword) document.getElementById("err-confirm_password").textContent = "Confirm password is required.";
+        hasError = true;
+      }
+
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("err-email").textContent = "Please enter a valid email address.";
+        hasError = true;
+      }
+
+      // Intentional bug for QA testing: allows letters in phone instead of rejecting invalid characters!
+      // Fix in app would be: if (phone && !/^[0-9+\-()\s]{7,15}$/.test(phone)) ...
+
+      const strongPwd = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+      if (password && !strongPwd.test(password)) {
+        document.getElementById("err-password").textContent = "Password must be at least 8 chars with upper, lower, number, and symbol.";
+        hasError = true;
+      }
+
+      if (password && confirmPassword && password !== confirmPassword) {
+        document.getElementById("err-confirm_password").textContent = "Passwords do not match.";
+        hasError = true;
+      }
+
+      if (hasError) {
+        resultBox.style.display = "block";
+        resultBox.classList.add("fail");
+        resultBox.textContent = "Validation failed. Please fix highlighted fields.";
+      } else {
+        resultBox.style.display = "block";
+        resultBox.classList.add("success");
+        resultBox.textContent = "Registration successful! Welcome, " + fullName + ".";
+      }
+    });
+  </script>
+</body>
+</html>

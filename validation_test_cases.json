@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Valid registration",
+    "expected_type": "success",
+    "expected_message": "Registration successful",
+    "data": {
+      "full_name": "Meera Krishnan",
+      "email": "meera.k@example.com",
+      "phone": "+91-9876543210",
+      "password": "StrongPass@123",
+      "confirm_password": "StrongPass@123"
+    }
+  },
+  {
+    "name": "Empty mandatory fields",
+    "expected_type": "validation_error",
+    "expected_message": "required",
+    "data": {
+      "full_name": "",
+      "email": "",
+      "phone": "",
+      "password": "",
+      "confirm_password": ""
+    }
+  },
+  {
+    "name": "Invalid email format",
+    "expected_type": "validation_error",
+    "expected_message": "valid email",
+    "data": {
+      "full_name": "Arjun Menon",
+      "email": "arjun-at-invalid",
+      "phone": "9876543210",
+      "password": "StrongPass@123",
+      "confirm_password": "StrongPass@123"
+    }
+  },
+  {
+    "name": "Weak password conditions",
+    "expected_type": "validation_error",
+    "expected_message": "Password must be at least 8 chars",
+    "data": {
+      "full_name": "Diya Nair",
+      "email": "diya.nair@example.com",
+      "phone": "9876543210",
+      "password": "weak",
+      "confirm_password": "weak"
+    }
+  },
+  {
+    "name": "Invalid phone characters",
+    "expected_type": "validation_error",
+    "expected_message": "phone",
+    "data": {
+      "full_name": "Rohan Das",
+      "email": "rohan.das@example.com",
+      "phone": "abc-phone-xyz!",
+      "password": "StrongPass@123",
+      "confirm_password": "StrongPass@123"
+    }
+  },
+  {
+    "name": "Password mismatch",
+    "expected_type": "validation_error",
+    "expected_message": "Passwords do not match",
+    "data": {
+      "full_name": "Ananya Pillai",
+      "email": "ananya.p@example.com",
+      "phone": "9876543210",
+      "password": "StrongPass@123",
+      "confirm_password": "DifferentPass@123"
+    }
+  }
+]
